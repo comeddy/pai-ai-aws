@@ -1,0 +1,59 @@
+# Isaac ROS deployment container for Jetson (aarch64)
+# Includes: Visual SLAM, Object Detection (TensorRT), Nav2
+#
+# Build:
+#   docker build -f Dockerfile.isaac-ros -t isaac-ros-nav:1.0.0 .
+#
+# Run:
+#   docker run --gpus all --network host \
+#       -v /opt/models:/opt/models \
+#       isaac-ros-nav:1.0.0
+
+ARG BASE_IMAGE=nvcr.io/nvidia/isaac/ros:humble-aarch64-release
+FROM ${BASE_IMAGE}
+
+# Install Isaac ROS packages
+RUN apt-get update && apt-get install -y \
+    ros-humble-isaac-ros-visual-slam \
+    ros-humble-isaac-ros-dnn-inference \
+    ros-humble-isaac-ros-object-detection \
+    ros-humble-nav2-bringup \
+    ros-humble-nav2-bt-navigator \
+    ros-humble-nav2-controller \
+    ros-humble-nav2-planner \
+    ros-humble-nav2-costmap-2d \
+    ros-humble-nav2-recoveries \
+    ros-humble-nav2-lifecycle-manager \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies for monitoring / diagnostics
+RUN pip3 install --no-cache-dir \
+    boto3 \
+    awsiotsdk \
+    prometheus-client
+
+# Copy TensorRT model engines
+COPY models/ /opt/models/
+
+# Copy ROS2 launch file
+COPY launch/ /opt/launch/
+
+# Copy configuration
+COPY config/ /opt/config/
+
+# Make launch scripts executable
+RUN chmod +x /opt/launch/start.sh
+
+# Set environment
+ENV ROS_DOMAIN_ID=0
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=all
+ENV RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+
+# Health check – ensure ROS2 daemon is alive
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD ros2 topic list > /dev/null 2>&1 || exit 1
+
+# Entrypoint
+ENTRYPOINT ["/opt/launch/start.sh"]

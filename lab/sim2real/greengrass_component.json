@@ -1,0 +1,55 @@
+{
+  "RecipeFormatVersion": "2020-01-25",
+  "ComponentName": "com.workshop.isaac-ros-navigation",
+  "ComponentVersion": "1.0.0",
+  "ComponentDescription": "Isaac ROS Navigation Stack for AMR",
+  "ComponentPublisher": "PAI Workshop",
+  "ComponentDependencies": {
+    "aws.greengrass.DockerApplicationManager": {
+      "VersionRequirement": ">=2.0.0",
+      "DependencyType": "HARD"
+    },
+    "aws.greengrass.TokenExchangeService": {
+      "VersionRequirement": ">=2.0.0",
+      "DependencyType": "HARD"
+    }
+  },
+  "ComponentConfiguration": {
+    "DefaultConfiguration": {
+      "ModelVersion": "1.0.0",
+      "S3ModelPath": "s3://pai-workshop/models/tensorrt/",
+      "DockerImage": "pai-workshop/isaac-ros-nav:1.0.0",
+      "RosDomainId": "0",
+      "DownloadModels": "true"
+    }
+  },
+  "Manifests": [
+    {
+      "Platform": {
+        "os": "linux",
+        "architecture": "aarch64"
+      },
+      "Lifecycle": {
+        "install": {
+          "Script": "docker load -i {artifacts:path}/isaac-ros-nav-1.0.0.tar.gz || docker pull {configuration:/DockerImage}"
+        },
+        "run": {
+          "Script": "docker run --rm --name isaac-ros-nav --gpus all --network host --privileged -v /opt/models:/opt/models -e ROS_DOMAIN_ID={configuration:/RosDomainId} -e DOWNLOAD_MODELS={configuration:/DownloadModels} -e MODEL_S3_PATH={configuration:/S3ModelPath} {configuration:/DockerImage}",
+          "RequiresPrivilege": true
+        },
+        "shutdown": {
+          "Script": "docker stop isaac-ros-nav || true"
+        }
+      },
+      "Artifacts": [
+        {
+          "URI": "s3://pai-workshop/components/isaac-ros-nav-1.0.0.tar.gz",
+          "Permission": {
+            "Read": "OWNER",
+            "Execute": "NONE"
+          }
+        }
+      ]
+    }
+  ]
+}
