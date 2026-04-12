@@ -8,11 +8,6 @@
     "summary": "SUMMARY.md"
   },
   "plugins": [
-    "hints",
-    "copy-code-button",
     "-sharing"
-  ],
-  "pluginsConfig": {
-    "hints": {}
-  }
+  ]
 }
