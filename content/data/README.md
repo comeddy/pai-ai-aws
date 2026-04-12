@@ -87,6 +87,5 @@ Cosmos는 **World Foundation Model**로서, 물리 세계의 동작을 이해하
 | [03](03-replicator-data.md) | Replicator 센서 데이터 수집 | Domain Randomization을 적용하여 대규모 센서 데이터를 수집합니다. |
 | [04](04-preprocessing-s3.md) | 데이터 전처리 및 S3 업로드 | 수집된 데이터를 검증, 전처리하고 S3에 업로드합니다. |
 
-{% hint style="info" %}
-이 단계를 건너뛰고 사전 제공 데이터셋을 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.
-{% endhint %}
+> **Info**
+> 이 단계를 건너뛰고 사전 제공 데이터셋을 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.

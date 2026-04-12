@@ -45,9 +45,8 @@ python lab/simulation/run_scenarios.py --headless --num-runs 20
 ./isaac-sim.sh --exec lab/simulation/run_scenarios.py --num-runs 5
 ```
 
-{% hint style="info" %}
-Headless 모드는 GUI 대비 약 3-5배 빠르게 실행됩니다. 대량 테스트 시에는 Headless 모드를 권장합니다.
-{% endhint %}
+> **Info**
+> Headless 모드는 GUI 대비 약 3-5배 빠르게 실행됩니다. 대량 테스트 시에는 Headless 모드를 권장합니다.
 
 ---
 
@@ -166,6 +165,5 @@ Testing scenarios:
 | `min_obstacle_distance` | 주행 중 장애물과의 최소 거리 (미터) |
 | `collision` | 충돌 발생 여부 |
 
-{% hint style="success" %}
-결과 JSON 파일이 정상적으로 생성되었다면 다음 실습(벤치마크 분석)으로 진행하세요.
-{% endhint %}
+> **Success**
+> 결과 JSON 파일이 정상적으로 생성되었다면 다음 실습(벤치마크 분석)으로 진행하세요.

@@ -9,9 +9,8 @@ SageMaker Managed Training을 사용하여 사전학습된 객체 탐지 모델�
 - Stage 1에서 생성한 데이터셋이 S3에 업로드되어 있어야 합니다.
 - SageMaker Studio 접속이 가능해야 합니다.
 
-{% hint style="info" %}
-데이터셋이 준비되지 않았다면 [Stage 1 Checkpoint](../data/checkpoint.md)를 참조하여 사전 제공 데이터셋을 복사하세요.
-{% endhint %}
+> **Info**
+> 데이터셋이 준비되지 않았다면 [Stage 1 Checkpoint](../data/checkpoint.md)를 참조하여 사전 제공 데이터셋을 복사하세요.
 
 ---
 
@@ -31,9 +30,8 @@ SageMaker Studio가 열리면 다음 노트북을 엽니다.
 lab/training/perception_sagemaker.ipynb
 ```
 
-{% hint style="info" %}
-노트북이 보이지 않으면 좌측 파일 탐색기에서 프로젝트 루트 디렉터리를 확인하세요. Git 리포지토리를 Clone하지 않았다면 터미널을 열어 Clone합니다.
-{% endhint %}
+> **Info**
+> 노트북이 보이지 않으면 좌측 파일 탐색기에서 프로젝트 루트 디렉터리를 확인하세요. Git 리포지토리를 Clone하지 않았다면 터미널을 열어 Clone합니다.
 
 ---
 
@@ -88,14 +86,13 @@ estimator = Estimator(
 | `backbone` | 사전학습된 ResNet-50을 특징 추출 백본으로 사용 |
 | `pretrained` | ImageNet 가중치를 로드하여 Fine-tuning 시작점으로 활용 |
 
-{% hint style="info" %}
-**Transfer Learning vs Fine-tuning 차이**
-
-- **Transfer Learning**: 사전학습된 백본을 고정(freeze)하고 새로운 헤드(head)만 학습합니다. 빠르지만 성능 상한이 있습니다.
-- **Fine-tuning**: 백본의 일부 또는 전체 레이어도 함께 학습합니다. 더 높은 성능을 달성할 수 있지만 과적합 위험이 있습니다.
-
-이 워크샵에서는 **Fine-tuning** 방식을 사용하여 백본의 후반부 레이어도 함께 학습합니다.
-{% endhint %}
+> **Info**
+> **Transfer Learning vs Fine-tuning 차이**
+>
+> - **Transfer Learning**: 사전학습된 백본을 고정(freeze)하고 새로운 헤드(head)만 학습합니다. 빠르지만 성능 상한이 있습니다.
+> - **Fine-tuning**: 백본의 일부 또는 전체 레이어도 함께 학습합니다. 더 높은 성능을 달성할 수 있지만 과적합 위험이 있습니다.
+>
+> 이 워크샵에서는 **Fine-tuning** 방식을 사용하여 백본의 후반부 레이어도 함께 학습합니다.
 
 ---
 
@@ -117,9 +114,8 @@ estimator.fit({
 4. 학습 스크립트를 실행합니다.
 5. 학습이 완료되면 모델 아티팩트를 S3에 저장하고 인스턴스를 종료합니다.
 
-{% hint style="warning" %}
-학습에 약 **15-30분**이 소요됩니다. 학습이 진행되는 동안 다음 섹션의 설명을 미리 읽어보는 것을 권장합니다.
-{% endhint %}
+> **Warning**
+> 학습에 약 **15-30분**이 소요됩니다. 학습이 진행되는 동안 다음 섹션의 설명을 미리 읽어보는 것을 권장합니다.
 
 ---
 
@@ -165,9 +161,8 @@ Loss
  └─────────────────────────── Epoch
 ```
 
-{% hint style="warning" %}
-Validation Loss가 증가하기 시작하면 **과적합(overfitting)** 의 신호입니다. 이 경우 Early Stopping이 적용되어 최적의 체크포인트가 자동으로 선택됩니다.
-{% endhint %}
+> **Warning**
+> Validation Loss가 증가하기 시작하면 **과적합(overfitting)** 의 신호입니다. 이 경우 Early Stopping이 적용되어 최적의 체크포인트가 자동으로 선택됩니다.
 
 ### mAP (mean Average Precision)
 

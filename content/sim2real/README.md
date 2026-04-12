@@ -102,6 +102,5 @@ Stage 3에서 시뮬레이션으로 검증한 모델을 실제 로봇(또는 엣
 | [03](03-greengrass-deploy.md) | AWS IoT Greengrass 엣지 배포 | Greengrass를 통해 엣지 디바이스에 모델을 배포하고 모니터링합니다. |
 | [04](04-domain-adaptation.md) | 도메인 적응 기법 (선택) | Sim2Real 갭을 줄이기 위한 도메인 적응 기법을 이론 중심으로 학습합니다. |
 
-{% hint style="info" %}
-이 단계를 건너뛰고 사전 검증된 결과를 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.
-{% endhint %}
+> **Info**
+> 이 단계를 건너뛰고 사전 검증된 결과를 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.

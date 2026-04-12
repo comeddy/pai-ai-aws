@@ -43,9 +43,8 @@ AWS IoT Greengrass는 엣지 디바이스에서 클라우드 기능을 실행할
 
 ## EC2를 Greengrass Core로 에뮬레이션
 
-{% hint style="info" %}
-이 워크샵에서는 실제 Jetson 디바이스 대신 EC2 인스턴스에 Greengrass 런타임을 설치하여 엣지 배포를 시뮬레이션합니다. 배포 과정과 명령어는 실제 디바이스와 동일합니다.
-{% endhint %}
+> **Info**
+> 이 워크샵에서는 실제 Jetson 디바이스 대신 EC2 인스턴스에 Greengrass 런타임을 설치하여 엣지 배포를 시뮬레이션합니다. 배포 과정과 명령어는 실제 디바이스와 동일합니다.
 
 워크샵 CloudFormation 스택에서 이미 Greengrass Core가 설치된 EC2 인스턴스를 프로비저닝했습니다. 다음 단계에서는 이 인스턴스에 Isaac ROS 컴포넌트를 배포합니다.
 
@@ -262,18 +261,17 @@ python lab/sim2real/deploy_greengrass.py \
 
 ## 실제 Jetson 디바이스에서의 배포 차이점
 
-{% hint style="info" %}
-**실제 Jetson 디바이스 배포 시 차이점**
-
-이 워크샵에서는 EC2에서 에뮬레이션하지만, 실제 Jetson 디바이스에 배포할 때는 다음 사항이 달라집니다.
-
-| 항목 | 워크샵 (EC2) | 실제 (Jetson) |
-|------|-------------|---------------|
-| Docker 이미지 | x86_64 아키텍처 | **aarch64** 아키텍처 (크로스 빌드 필요) |
-| GPU 접근 | `--gpus all` | `--runtime nvidia` (NVIDIA Container Runtime) |
-| 센서 연결 | 시뮬레이션 센서 | USB/CSI 카메라, LiDAR 등 실제 센서 |
-| 네트워크 | 안정적인 VPC 네트워크 | WiFi/LTE (간헐적 연결 가능) |
-| TensorRT 엔진 | L40S용으로 빌드 | **Jetson Orin용으로 재빌드 필요** |
-
-Greengrass는 간헐적 네트워크 연결을 지원하므로, 디바이스가 오프라인이 되어도 로컬에서 계속 동작하고, 연결이 복구되면 텔레메트리를 자동으로 전송합니다.
-{% endhint %}
+> **Info**
+> **실제 Jetson 디바이스 배포 시 차이점**
+>
+> 이 워크샵에서는 EC2에서 에뮬레이션하지만, 실제 Jetson 디바이스에 배포할 때는 다음 사항이 달라집니다.
+>
+> | 항목 | 워크샵 (EC2) | 실제 (Jetson) |
+> |------|-------------|---------------|
+> | Docker 이미지 | x86_64 아키텍처 | **aarch64** 아키텍처 (크로스 빌드 필요) |
+> | GPU 접근 | `--gpus all` | `--runtime nvidia` (NVIDIA Container Runtime) |
+> | 센서 연결 | 시뮬레이션 센서 | USB/CSI 카메라, LiDAR 등 실제 센서 |
+> | 네트워크 | 안정적인 VPC 네트워크 | WiFi/LTE (간헐적 연결 가능) |
+> | TensorRT 엔진 | L40S용으로 빌드 | **Jetson Orin용으로 재빌드 필요** |
+>
+> Greengrass는 간헐적 네트워크 연결을 지원하므로, 디바이스가 오프라인이 되어도 로컬에서 계속 동작하고, 연결이 복구되면 텔레메트리를 자동으로 전송합니다.

@@ -78,6 +78,5 @@ CloudFormation 파라미터 변경으로 g6e.4xlarge 인스턴스를 배포합�
 | [02](02-scenario-testing.md) | 다양한 시나리오 테스트 | 빈 복도부터 동적 장애물까지 5가지 시나리오에서 자동화된 테스트를 수행합니다. |
 | [03](03-benchmark.md) | 성능 벤치마크 및 실패 분석 | 테스트 결과를 분석하고 벤치마크 리포트를 생성합니다. |
 
-{% hint style="info" %}
-이 단계를 건너뛰고 사전 검증된 결과를 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.
-{% endhint %}
+> **Info**
+> 이 단계를 건너뛰고 사전 검증된 결과를 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.

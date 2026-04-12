@@ -40,9 +40,8 @@ aws cloudformation describe-stacks \
   --output text
 ```
 
-{% hint style="warning" %}
-인스턴스 업그레이드에는 약 5-10분이 소요됩니다. 스택 상태가 `UPDATE_COMPLETE`가 될 때까지 기다려주세요.
-{% endhint %}
+> **Warning**
+> 인스턴스 업그레이드에는 약 5-10분이 소요됩니다. 스택 상태가 `UPDATE_COMPLETE`가 될 때까지 기다려주세요.
 
 ---
 
@@ -151,9 +150,8 @@ DCV 데스크톱 세션에서 다음 명령을 실행합니다.
 | `--goal-x` | 목표 지점 X 좌표 (미터) | `5.0` |
 | `--goal-y` | 목표 지점 Y 좌표 (미터) | `3.0` |
 
-{% hint style="info" %}
-Isaac Sim 초기 로딩에 1-2분이 소요될 수 있습니다. "Ready" 메시지가 출력될 때까지 기다려주세요.
-{% endhint %}
+> **Info**
+> Isaac Sim 초기 로딩에 1-2분이 소요될 수 있습니다. "Ready" 메시지가 출력될 때까지 기다려주세요.
 
 ---
 
@@ -193,6 +191,5 @@ print(graph.get_node_count())  # 노드 수 확인
 - Perception 모델의 탐지 결과가 Navigation 정책에 정상적으로 전달되는지 확인합니다.
 - OmniGraph의 연결(Connection)이 빠진 부분이 없는지 점검합니다.
 
-{% hint style="success" %}
-로봇이 목표 지점에 도달하면 "Goal Reached!" 메시지가 출력됩니다. 다음 실습으로 넘어가세요.
-{% endhint %}
+> **Success**
+> 로봇이 목표 지점에 도달하면 "Goal Reached!" 메시지가 출력됩니다. 다음 실습으로 넘어가세요.

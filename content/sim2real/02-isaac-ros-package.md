@@ -163,13 +163,12 @@ docker build -f Dockerfile.isaac-ros -t pai-workshop/isaac-ros-nav:1.0.0 .
 Total image size: 8.2 GB
 ```
 
-{% hint style="warning" %}
-**ECR 이미지 크기 및 빌드 시간 안내**
-
-Isaac ROS 기반 Docker 이미지는 CUDA, TensorRT, ROS2 등을 포함하므로 **8~12GB** 정도의 크기를 가집니다. 빌드에는 약 **5~10분**이 소요됩니다.
-
-ECR에 푸시할 때는 네트워크 속도에 따라 **10~20분**이 걸릴 수 있습니다. 워크샵에서는 사전 빌드된 이미지를 제공하므로 직접 빌드하지 않아도 됩니다.
-{% endhint %}
+> **Warning**
+> **ECR 이미지 크기 및 빌드 시간 안내**
+>
+> Isaac ROS 기반 Docker 이미지는 CUDA, TensorRT, ROS2 등을 포함하므로 **8~12GB** 정도의 크기를 가집니다. 빌드에는 약 **5~10분**이 소요됩니다.
+>
+> ECR에 푸시할 때는 네트워크 속도에 따라 **10~20분**이 걸릴 수 있습니다. 워크샵에서는 사전 빌드된 이미지를 제공하므로 직접 빌드하지 않아도 됩니다.
 
 ---
 

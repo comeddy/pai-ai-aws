@@ -39,9 +39,8 @@ infra/cfn-sagemaker.yaml
 4. 사용자 프로필을 선택하고 **Studio 열기(Open Studio)** 를 클릭합니다.
 5. SageMaker Studio UI가 정상적으로 로드되는지 확인합니다.
 
-{% hint style="info" %}
-SageMaker Studio가 처음 열릴 때 JupyterServer 앱이 시작되므로 **1-2분** 정도 추가 대기가 필요할 수 있습니다.
-{% endhint %}
+> **Info**
+> SageMaker Studio가 처음 열릴 때 JupyterServer 앱이 시작되므로 **1-2분** 정도 추가 대기가 필요할 수 있습니다.
 
 ---
 
@@ -111,12 +110,10 @@ bash scripts/verify_setup.sh
 ============================================================
 ```
 
-{% hint style="danger" %}
-**FAIL** 항목이 있다면 해당 단계로 돌아가서 문제를 해결한 후 다시 검증 스크립트를 실행하세요. 모든 항목이 **PASS** 여야 다음 단계를 진행할 수 있습니다.
-{% endhint %}
+> **Danger**
+> **FAIL** 항목이 있다면 해당 단계로 돌아가서 문제를 해결한 후 다시 검증 스크립트를 실행하세요. 모든 항목이 **PASS** 여야 다음 단계를 진행할 수 있습니다.
 
 ---
 
-{% hint style="success" %}
-**축하합니다!** Stage 0 환경 설정이 모두 완료되었습니다. AWS 인프라, GPU 인스턴스, NVIDIA 소프트웨어 스택, SageMaker가 모두 준비되었습니다. 이제 [Stage 1: 시뮬레이션](../simulation/)으로 진행하여 Isaac Sim에서 로봇 시뮬레이션 환경을 구축하겠습니다.
-{% endhint %}
+> **Success**
+> **축하합니다!** Stage 0 환경 설정이 모두 완료되었습니다. AWS 인프라, GPU 인스턴스, NVIDIA 소프트웨어 스택, SageMaker가 모두 준비되었습니다. 이제 [Stage 1: 시뮬레이션](../simulation/)으로 진행하여 Isaac Sim에서 로봇 시뮬레이션 환경을 구축하겠습니다.

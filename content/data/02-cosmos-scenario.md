@@ -132,9 +132,8 @@ cat output/cosmos_variants/generation_metadata.json | python -m json.tool
 }
 ```
 
-{% hint style="warning" %}
-**Cosmos API 비용 안내**: Cosmos API는 호출 시 비용이 발생할 수 있습니다. 워크샵에서는 제한된 수의 변형(10개)만 생성하도록 설정되어 있습니다. 대규모 데이터 생성이 필요한 경우 비용을 사전에 확인하세요. 워크샵 환경에서는 사전 구성된 API 크레딧이 제공됩니다.
-{% endhint %}
+> **Warning**
+> **Cosmos API 비용 안내**: Cosmos API는 호출 시 비용이 발생할 수 있습니다. 워크샵에서는 제한된 수의 변형(10개)만 생성하도록 설정되어 있습니다. 대규모 데이터 생성이 필요한 경우 비용을 사전에 확인하세요. 워크샵 환경에서는 사전 구성된 API 크레딧이 제공됩니다.
 
 ---
 

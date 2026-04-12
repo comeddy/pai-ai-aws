@@ -45,9 +45,8 @@ graph TD
     style G fill:#232f3e,color:#fff
 ```
 
-{% hint style="info" %}
-실물 로봇 배포 시에는 TensorRT 최적화를 **타겟 디바이스의 GPU 아키텍처**에 맞게 다시 수행해야 합니다. (예: Jetson AGX Orin은 Ampere 아키텍처)
-{% endhint %}
+> **Info**
+> 실물 로봇 배포 시에는 TensorRT 최적화를 **타겟 디바이스의 GPU 아키텍처**에 맞게 다시 수행해야 합니다. (예: Jetson AGX Orin은 Ampere 아키텍처)
 
 ---
 
@@ -123,9 +122,8 @@ graph TD
 
 ## 피드백
 
-{% hint style="success" %}
-이 워크샵이 도움이 되셨나요? 여러분의 피드백은 더 나은 콘텐츠를 만드는 데 큰 도움이 됩니다!
-{% endhint %}
+> **Success**
+> 이 워크샵이 도움이 되셨나요? 여러분의 피드백은 더 나은 콘텐츠를 만드는 데 큰 도움이 됩니다!
 
 **피드백을 보내주세요:**
 
@@ -135,6 +133,5 @@ graph TD
 
 [피드백 링크](https://github.com/pai-ai-aws/feedback/issues/new)
 
-{% hint style="info" %}
-워크샵 자료는 지속적으로 업데이트됩니다. GitHub 레포지토리를 **Star**하시면 업데이트 알림을 받으실 수 있습니다.
-{% endhint %}
+> **Info**
+> 워크샵 자료는 지속적으로 업데이트됩니다. GitHub 레포지토리를 **Star**하시면 업데이트 알림을 받으실 수 있습니다.

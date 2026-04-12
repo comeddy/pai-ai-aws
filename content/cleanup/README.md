@@ -69,9 +69,8 @@ graph LR
 
 ## 리소스 정리
 
-{% hint style="danger" %}
-**리소스를 정리하지 않으면 계속 비용이 발생합니다!** 워크샵이 끝나면 반드시 아래 절차에 따라 모든 AWS 리소스를 정리해 주세요.
-{% endhint %}
+> **Danger**
+> **리소스를 정리하지 않으면 계속 비용이 발생합니다!** 워크샵이 끝나면 반드시 아래 절차에 따라 모든 AWS 리소스를 정리해 주세요.
 
 ### 자동 정리 스크립트 실행
 
@@ -82,9 +81,8 @@ cd ~/pai-ai-aws
 bash scripts/cleanup.sh
 ```
 
-{% hint style="info" %}
-스크립트 실행 전에 AWS CLI 자격 증명이 올바르게 설정되어 있는지 확인하세요.
-{% endhint %}
+> **Info**
+> 스크립트 실행 전에 AWS CLI 자격 증명이 올바르게 설정되어 있는지 확인하세요.
 
 ### 수동 확인 체크리스트
 
@@ -143,9 +141,8 @@ aws ecr describe-repositories --query 'repositories[].[repositoryName]' --output
 aws greengrassv2 list-core-devices --output table
 ```
 
-{% hint style="warning" %}
-일부 리소스는 삭제에 시간이 걸릴 수 있습니다. 몇 분 후에 다시 확인하여 모든 리소스가 완전히 삭제되었는지 점검하세요.
-{% endhint %}
+> **Warning**
+> 일부 리소스는 삭제에 시간이 걸릴 수 있습니다. 몇 분 후에 다시 확인하여 모든 리소스가 완전히 삭제되었는지 점검하세요.
 
 ---
 
@@ -158,6 +155,5 @@ aws greengrassv2 list-core-devices --output table
 | S3 저장소 | ~$0.023/GB/월 | 대용량 데이터셋 주의 |
 | NAT Gateway | ~$0.045/hr | VPC 내 존재 시 지속 과금 |
 
-{% hint style="danger" %}
-특히 **GPU 인스턴스**와 **SageMaker 엔드포인트**는 시간당 비용이 높으므로, 워크샵 종료 후 즉시 정리하는 것을 강력히 권장합니다!
-{% endhint %}
+> **Danger**
+> 특히 **GPU 인스턴스**와 **SageMaker 엔드포인트**는 시간당 비용이 높으므로, 워크샵 종료 후 즉시 정리하는 것을 강력히 권장합니다!

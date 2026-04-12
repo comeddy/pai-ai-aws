@@ -187,9 +187,8 @@ NVIDIA는 Sim2Real 갭을 줄이기 위해 지속적으로 기술을 발전시�
 | Domain Adaptation (DAN) | 라벨 불필요 | 높음 | 높음 | 비라벨 실제 데이터가 많을 때 |
 | Cosmos (Style Transfer) | 불필요 | 중간 | 높음 | NVIDIA 플랫폼 사용 시 |
 
-{% hint style="info" %}
-**실무 권장 조합**: Domain Randomization(기본) + 소량 Fine-tuning(보정)을 함께 적용하는 것이 가장 실용적입니다. 이 워크샵에서도 Stage 1에서 Domain Randomization을 적용한 후, 이 단계에서 Fine-tuning 가능성을 확인하는 구조로 되어 있습니다.
-{% endhint %}
+> **Info**
+> **실무 권장 조합**: Domain Randomization(기본) + 소량 Fine-tuning(보정)을 함께 적용하는 것이 가장 실용적입니다. 이 워크샵에서도 Stage 1에서 Domain Randomization을 적용한 후, 이 단계에서 Fine-tuning 가능성을 확인하는 구조로 되어 있습니다.
 
 ---
 

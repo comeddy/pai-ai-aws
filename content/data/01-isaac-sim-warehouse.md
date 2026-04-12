@@ -190,9 +190,8 @@ GUI 모드로 실행한 경우, NICE DCV 원격 데스크톱에서 Isaac Sim의 
 2. **시드 변경**: `--seed` 값을 바꾸면 완전히 다른 배치를 얻을 수 있습니다.
 3. **코드 수정**: `warehouse_scene.py`에서 `OBSTACLE_ASSETS`에 새로운 에셋(예: `forklift`, `cone`)을 추가해 봅니다.
 
-{% hint style="info" %}
-**USD(Universal Scene Description)** 는 Pixar가 개발한 3D 장면 기술 포맷으로, NVIDIA Omniverse 생태계의 핵심 파일 포맷입니다. USD 파일은 계층적 구조로 3D 객체, 재질, 조명, 물리 속성 등을 정의하며, 여러 응용 프로그램 간에 3D 데이터를 교환하는 데 사용됩니다.
-{% endhint %}
+> **Info**
+> **USD(Universal Scene Description)** 는 Pixar가 개발한 3D 장면 기술 포맷으로, NVIDIA Omniverse 생태계의 핵심 파일 포맷입니다. USD 파일은 계층적 구조로 3D 객체, 재질, 조명, 물리 속성 등을 정의하며, 여러 응용 프로그램 간에 3D 데이터를 교환하는 데 사용됩니다.
 
 ---
 

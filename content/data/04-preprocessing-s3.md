@@ -228,6 +228,5 @@ Total Objects: 25000
 
 데이터셋이 S3에 업로드되었습니다. [Stage 2: Training](../training/README.md)으로 진행하여 모델 학습을 시작합니다.
 
-{% hint style="info" %}
-이 단계를 건너뛰었거나 문제가 발생한 경우, [Checkpoint](checkpoint.md)에서 사전 제공 데이터셋을 복사하여 다음 단계를 진행할 수 있습니다.
-{% endhint %}
+> **Info**
+> 이 단계를 건너뛰었거나 문제가 발생한 경우, [Checkpoint](checkpoint.md)에서 사전 제공 데이터셋을 복사하여 다음 단계를 진행할 수 있습니다.

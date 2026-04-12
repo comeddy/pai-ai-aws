@@ -9,9 +9,8 @@ CloudFormation 기본 스택(`cfn-workshop-base.yaml`)을 배포하여 워크샵
 - AWS 콘솔에 **AdministratorAccess** 권한으로 로그인되어 있는지 확인합니다.
 - 워크샵을 진행할 리전(예: `us-east-1` 또는 `us-west-2`)을 선택합니다.
 
-{% hint style="info" %}
-이 워크샵의 EC2 GPU AMI는 **us-east-1**(버지니아)과 **us-west-2**(오레곤)에서 사용할 수 있습니다. 두 리전 중 하나를 선택하세요.
-{% endhint %}
+> **Info**
+> 이 워크샵의 EC2 GPU AMI는 **us-east-1**(버지니아)과 **us-west-2**(오레곤)에서 사용할 수 있습니다. 두 리전 중 하나를 선택하세요.
 
 ---
 
@@ -47,9 +46,8 @@ infra/cfn-workshop-base.yaml
 | **ProjectName** | 프로젝트 이름 (리소스 태깅에 사용) | `pai-workshop` (기본값) |
 | **AllowedCidr** | SSH/DCV 접근 허용 CIDR | 자신의 IP 주소 (예: `203.0.113.50/32`) |
 
-{% hint style="warning" %}
-**AllowedCidr** 에 `0.0.0.0/0`을 입력하면 모든 IP에서 접근이 가능합니다. **보안을 위해 반드시 자신의 공인 IP를 입력하세요.** 자신의 IP는 [whatismyip.com](https://www.whatismyip.com/)에서 확인할 수 있으며, `/32`를 붙여 단일 IP로 제한합니다.
-{% endhint %}
+> **Warning**
+> **AllowedCidr** 에 `0.0.0.0/0`을 입력하면 모든 IP에서 접근이 가능합니다. **보안을 위해 반드시 자신의 공인 IP를 입력하세요.** 자신의 IP는 [whatismyip.com](https://www.whatismyip.com/)에서 확인할 수 있으며, `/32`를 붙여 단일 IP로 제한합니다.
 
 ### 5단계: 옵션 및 생성
 
@@ -79,9 +77,8 @@ infra/cfn-workshop-base.yaml
 | `IAMRoleArn` | 워크샵 IAM 역할 ARN | `arn:aws:iam::123456:role/...` |
 | `InstanceProfileArn` | EC2 인스턴스 프로파일 ARN | `arn:aws:iam::123456:instance-profile/...` |
 
-{% hint style="warning" %}
-**비용 주의**: 이 스택 자체는 VPC, S3, IAM 리소스만 생성하므로 비용이 거의 발생하지 않습니다. 그러나 이후 단계에서 생성하는 **EC2 GPU 인스턴스(g5.2xlarge)** 와 **SageMaker 도메인**은 시간당 비용이 발생합니다. 워크샵 종료 후 반드시 [정리(Cleanup)](../cleanup/) 단계를 수행하여 불필요한 비용을 방지하세요.
-{% endhint %}
+> **Warning**
+> **비용 주의**: 이 스택 자체는 VPC, S3, IAM 리소스만 생성하므로 비용이 거의 발생하지 않습니다. 그러나 이후 단계에서 생성하는 **EC2 GPU 인스턴스(g5.2xlarge)** 와 **SageMaker 도메인**은 시간당 비용이 발생합니다. 워크샵 종료 후 반드시 [정리(Cleanup)](../cleanup/) 단계를 수행하여 불필요한 비용을 방지하세요.
 
 ---
 

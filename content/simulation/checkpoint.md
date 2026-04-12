@@ -51,6 +51,5 @@ ls -la output/simulation_results.json
 ls -la output/benchmark_report.html
 ```
 
-{% hint style="success" %}
-모든 파일이 정상적으로 다운로드되었다면 [Stage 4: Sim2Real 배포](../sim2real/README.md)로 진행하세요.
-{% endhint %}
+> **Success**
+> 모든 파일이 정상적으로 다운로드되었다면 [Stage 4: Sim2Real 배포](../sim2real/README.md)로 진행하세요.

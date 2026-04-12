@@ -37,9 +37,8 @@ TensorRT는 NVIDIA GPU에 최적화된 추론 엔진입니다. 학습된 모델�
 | FP16 | 16bit | ~2x | -0.01 이하 | 불필요 | **권장 (대부분의 경우)** |
 | INT8 | 8bit | ~4x | -0.01~0.03 | **필요** | 극한 지연시간 요구 시 |
 
-{% hint style="info" %}
-이 워크샵에서는 FP16 양자화를 기본으로 사용합니다. INT8은 캘리브레이션 데이터셋 준비와 정확도 검증에 추가 시간이 필요하므로 선택 사항입니다.
-{% endhint %}
+> **Info**
+> 이 워크샵에서는 FP16 양자화를 기본으로 사용합니다. INT8은 캘리브레이션 데이터셋 준비와 정확도 검증에 추가 시간이 필요하므로 선택 사항입니다.
 
 ---
 
@@ -132,9 +131,8 @@ Navigation Model Benchmark
 | Perception | 0.853 | **0.849** | -0.004 |
 | Navigation (성공률) | 94.2% | **93.8%** | -0.4% |
 
-{% hint style="info" %}
-FP16 양자화의 정확도 손실은 무시할 수 있는 수준입니다. 실제 배포에서 가장 많이 사용되는 정밀도입니다.
-{% endhint %}
+> **Info**
+> FP16 양자화의 정확도 손실은 무시할 수 있는 수준입니다. 실제 배포에서 가장 많이 사용되는 정밀도입니다.
 
 ---
 
@@ -175,19 +173,18 @@ TensorRT Verification Summary
 
 ## Jetson 디바이스 성능 예상치
 
-{% hint style="info" %}
-**Jetson Orin에서의 TensorRT 성능 예상치**
-
-이 워크샵에서는 EC2 L40S에서 TensorRT 변환과 벤치마크를 수행합니다. 실제 Jetson Orin 디바이스에서의 예상 성능은 다음과 같습니다.
-
-| 모델 | Jetson Orin Nano (8GB) | Jetson AGX Orin (64GB) |
-|------|----------------------|----------------------|
-| Perception (FP16) | ~8ms (125 FPS) | ~3ms (333 FPS) |
-| Navigation (FP16) | ~5ms (200 FPS) | ~2ms (500 FPS) |
-| 합계 | ~13ms (77 FPS) | ~5ms (200 FPS) |
-
-Jetson Orin Nano에서도 30 FPS 요구사항을 충분히 충족합니다. TensorRT 엔진은 대상 GPU 아키텍처에 맞게 다시 빌드해야 하므로, Jetson 배포 시에는 디바이스에서 직접 엔진을 빌드하거나 cross-compilation을 사용합니다.
-{% endhint %}
+> **Info**
+> **Jetson Orin에서의 TensorRT 성능 예상치**
+>
+> 이 워크샵에서는 EC2 L40S에서 TensorRT 변환과 벤치마크를 수행합니다. 실제 Jetson Orin 디바이스에서의 예상 성능은 다음과 같습니다.
+>
+> | 모델 | Jetson Orin Nano (8GB) | Jetson AGX Orin (64GB) |
+> |------|----------------------|----------------------|
+> | Perception (FP16) | ~8ms (125 FPS) | ~3ms (333 FPS) |
+> | Navigation (FP16) | ~5ms (200 FPS) | ~2ms (500 FPS) |
+> | 합계 | ~13ms (77 FPS) | ~5ms (200 FPS) |
+>
+> Jetson Orin Nano에서도 30 FPS 요구사항을 충분히 충족합니다. TensorRT 엔진은 대상 GPU 아키텍처에 맞게 다시 빌드해야 하므로, Jetson 배포 시에는 디바이스에서 직접 엔진을 빌드하거나 cross-compilation을 사용합니다.
 
 ---
 

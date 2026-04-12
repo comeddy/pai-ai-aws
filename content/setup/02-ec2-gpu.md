@@ -46,9 +46,8 @@ infra/cfn-ec2-gpu.yaml
 | **BaseStackName** | 이전 단계의 기본 스택 이름 | `pai-workshop-base` |
 | **NgcApiKey** | NVIDIA NGC API 키 | (사전 준비에서 발급받은 키) |
 
-{% hint style="info" %}
-**NgcApiKey**는 NoEcho 파라미터이므로 입력 후 콘솔에 표시되지 않습니다. [사전 준비 사항](../prerequisites.md)에서 NGC API Key를 미리 발급받으세요.
-{% endhint %}
+> **Info**
+> **NgcApiKey**는 NoEcho 파라미터이므로 입력 후 콘솔에 표시되지 않습니다. [사전 준비 사항](../prerequisites.md)에서 NGC API Key를 미리 발급받으세요.
 
 ### 3단계: 배포 완료 대기
 
@@ -82,9 +81,8 @@ https://<PublicIP>:8443
    - **Username**: `ec2-user`
    - **Password**: CloudFormation Outputs에서 확인한 비밀번호 또는 인스턴스 ID
 
-{% hint style="warning" %}
-Self-signed 인증서를 사용하므로 브라우저/클라이언트에서 보안 경고가 표시됩니다. 이는 워크샵 환경에서는 정상이며, 경고를 무시하고 진행하면 됩니다.
-{% endhint %}
+> **Warning**
+> Self-signed 인증서를 사용하므로 브라우저/클라이언트에서 보안 경고가 표시됩니다. 이는 워크샵 환경에서는 정상이며, 경고를 무시하고 진행하면 됩니다.
 
 ---
 
@@ -96,9 +94,8 @@ GUI가 필요 없는 작업이라면 SSH로도 접속할 수 있습니다.
 ssh -i ~/Downloads/pai-workshop-key.pem ec2-user@<PublicIP>
 ```
 
-{% hint style="info" %}
-`<PublicIP>`는 CloudFormation 스택 Outputs 탭에서 확인할 수 있습니다. 또는 EC2 콘솔에서 인스턴스를 선택하여 퍼블릭 IPv4 주소를 확인하세요.
-{% endhint %}
+> **Info**
+> `<PublicIP>`는 CloudFormation 스택 Outputs 탭에서 확인할 수 있습니다. 또는 EC2 콘솔에서 인스턴스를 선택하여 퍼블릭 IPv4 주소를 확인하세요.
 
 ---
 
@@ -124,9 +121,8 @@ nvidia-smi
 +-----------------------------------------+------------------------+----------------------+
 ```
 
-{% hint style="info" %}
-**g5.2xlarge** 인스턴스는 NVIDIA A10G GPU (24GB VRAM)를 탑재하고 있습니다. Isaac Sim 및 학습 워크로드에 충분한 성능을 제공합니다.
-{% endhint %}
+> **Info**
+> **g5.2xlarge** 인스턴스는 NVIDIA A10G GPU (24GB VRAM)를 탑재하고 있습니다. Isaac Sim 및 학습 워크로드에 충분한 성능을 제공합니다.
 
 ---
 

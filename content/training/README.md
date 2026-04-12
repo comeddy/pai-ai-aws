@@ -107,6 +107,5 @@ Perception 모델 학습에는 Amazon SageMaker Managed Training을 사용합니
 | [02](02-navigation-isaac-lab.md) | RL 기반 내비게이션 정책 학습 | Isaac Lab에서 PPO 강화학습으로 경로 계획 정책을 학습합니다. |
 | [03](03-evaluation.md) | 모델 평가 및 아티팩트 관리 | 학습된 모델을 평가하고 아티팩트를 저장/관리합니다. |
 
-{% hint style="info" %}
-이 단계를 건너뛰고 사전 학습된 모델을 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.
-{% endhint %}
+> **Info**
+> 이 단계를 건너뛰고 사전 학습된 모델을 사용하려면 [Checkpoint](checkpoint.md) 페이지를 참조하세요.

@@ -6,9 +6,8 @@ NVIDIA NGC(GPU Cloud) 컨테이너 레지스트리에서 Isaac Sim 컨테이너�
 
 ## NGC 계정 및 API Key
 
-{% hint style="info" %}
-[사전 준비 사항](../prerequisites.md)에서 NGC 계정과 API Key를 이미 발급받았다면 이 섹션을 건너뛰고 **Docker 로그인** 단계로 이동하세요.
-{% endhint %}
+> **Info**
+> [사전 준비 사항](../prerequisites.md)에서 NGC 계정과 API Key를 이미 발급받았다면 이 섹션을 건너뛰고 **Docker 로그인** 단계로 이동하세요.
 
 ### NGC 계정 생성
 
@@ -23,9 +22,8 @@ NVIDIA NGC(GPU Cloud) 컨테이너 레지스트리에서 Isaac Sim 컨테이너�
 3. **API Key** 섹션에서 **Generate API Key** 를 클릭합니다.
 4. 생성된 API Key를 안전한 곳에 복사하여 저장합니다.
 
-{% hint style="warning" %}
-API Key는 생성 시 한 번만 표시됩니다. 분실한 경우 새로 생성해야 합니다.
-{% endhint %}
+> **Warning**
+> API Key는 생성 시 한 번만 표시됩니다. 분실한 경우 새로 생성해야 합니다.
 
 ---
 
@@ -62,9 +60,8 @@ Isaac Sim 컨테이너 이미지를 다운로드합니다. 이미지 크기가 �
 docker pull nvcr.io/nvidia/isaac-sim:4.5.0
 ```
 
-{% hint style="info" %}
-CloudFormation으로 EC2를 배포했다면 UserData 스크립트에서 이미 Pull이 완료되었을 수 있습니다. `docker images` 명령으로 확인하세요.
-{% endhint %}
+> **Info**
+> CloudFormation으로 EC2를 배포했다면 UserData 스크립트에서 이미 Pull이 완료되었을 수 있습니다. `docker images` 명령으로 확인하세요.
 
 ---
 
@@ -96,9 +93,8 @@ docker run --gpus all --rm -it \
 
 버전 정보가 출력되면 Isaac Lab이 정상적으로 설치된 것입니다.
 
-{% hint style="info" %}
-Isaac Lab 버전은 Isaac Sim 4.5.0과 호환되는 버전이 자동으로 설치됩니다. 설치 과정에서 의존성 패키지도 함께 설치되므로 몇 분 정도 소요될 수 있습니다.
-{% endhint %}
+> **Info**
+> Isaac Lab 버전은 Isaac Sim 4.5.0과 호환되는 버전이 자동으로 설치됩니다. 설치 과정에서 의존성 패키지도 함께 설치되므로 몇 분 정도 소요될 수 있습니다.
 
 ---
 

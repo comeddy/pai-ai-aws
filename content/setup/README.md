@@ -33,6 +33,5 @@ AWS 인프라와 NVIDIA 소프트웨어 스택을 준비하는 단계입니다.
 | [03](03-ngc-container.md) | NGC + Isaac Sim 컨테이너 | NGC에서 Isaac Sim 컨테이너를 Pull하고 실행을 확인합니다. |
 | [04](04-sagemaker.md) | SageMaker 설정 | SageMaker Studio 도메인을 배포하고 환경 전체를 검증합니다. |
 
-{% hint style="info" %}
-각 단계는 순서대로 진행해야 합니다. 이전 단계의 CloudFormation 스택 출력값이 다음 단계의 입력 파라미터로 사용됩니다.
-{% endhint %}
+> **Info**
+> 각 단계는 순서대로 진행해야 합니다. 이전 단계의 CloudFormation 스택 출력값이 다음 단계의 입력 파라미터로 사용됩니다.
