@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Physical AI Workshop - SageMaker Stack.
+  Creates a SageMaker Domain (VPC mode), user profile, and execution role
+  for the PAI workshop environment.
+
+# ---------------------------------------------------------------------------
+# Parameters
+# ---------------------------------------------------------------------------
+Parameters:
+  BaseStackName:
+    Type: String
+    Description: Name of the base infrastructure CloudFormation stack.
+
+# ---------------------------------------------------------------------------
+# Resources
+# ---------------------------------------------------------------------------
+Resources:
+
+  # ---- SageMaker Execution Role -------------------------------------------
+
+  SageMakerExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${AWS::StackName}-SageMakerExecRole'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: sagemaker.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSageMakerFullAccess
+        - arn:aws:iam::aws:policy/AmazonS3FullAccess
+        - arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryFullAccess
+
+  # ---- SageMaker Domain ---------------------------------------------------
+
+  SageMakerDomain:
+    Type: AWS::SageMaker::Domain
+    Properties:
+      DomainName: !Sub '${AWS::StackName}-domain'
+      AuthMode: IAM
+      VpcId:
+        Fn::ImportValue: !Sub '${BaseStackName}-VpcId'
+      SubnetIds:
+        - Fn::ImportValue: !Sub '${BaseStackName}-PublicSubnet1Id'
+        - Fn::ImportValue: !Sub '${BaseStackName}-PublicSubnet2Id'
+      DefaultUserSettings:
+        ExecutionRole: !GetAtt SageMakerExecutionRole.Arn
+        SecurityGroups:
+          - Fn::ImportValue: !Sub '${BaseStackName}-SecurityGroupId'
+
+  # ---- SageMaker User Profile ---------------------------------------------
+
+  SageMakerUserProfile:
+    Type: AWS::SageMaker::UserProfile
+    Properties:
+      DomainId: !Ref SageMakerDomain
+      UserProfileName: workshop-user
+      UserSettings:
+        ExecutionRole: !GetAtt SageMakerExecutionRole.Arn
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+Outputs:
+  DomainId:
+    Description: SageMaker Domain ID
+    Value: !Ref SageMakerDomain
+
+  UserProfileName:
+    Description: SageMaker User Profile name
+    Value: !GetAtt SageMakerUserProfile.UserProfileName

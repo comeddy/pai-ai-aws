@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Physical AI Workshop - EC2 GPU Instance Stack.
+  Launches an NVIDIA GPU-optimized EC2 instance with NICE DCV,
+  Docker + NVIDIA Container Toolkit, and NGC CLI.
+
+# ---------------------------------------------------------------------------
+# Parameters
+# ---------------------------------------------------------------------------
+Parameters:
+  InstanceType:
+    Type: String
+    Default: g5.2xlarge
+    AllowedValues:
+      - g5.2xlarge
+      - g6e.4xlarge
+    Description: EC2 GPU instance type.
+
+  KeyPairName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: Name of an existing EC2 key pair for SSH access.
+
+  BaseStackName:
+    Type: String
+    Description: Name of the base infrastructure CloudFormation stack.
+
+  NgcApiKey:
+    Type: String
+    NoEcho: true
+    Description: NVIDIA NGC API key for container registry access.
+
+# ---------------------------------------------------------------------------
+# Mappings - NVIDIA GPU-Optimized AMI for Amazon Linux 2
+# ---------------------------------------------------------------------------
+Mappings:
+  RegionAMI:
+    us-east-1:
+      AMI: ami-0c7c4e3c6b4941f0f
+    us-west-2:
+      AMI: ami-0a5d967c4f6b6f2fb
+
+# ---------------------------------------------------------------------------
+# Resources
+# ---------------------------------------------------------------------------
+Resources:
+
+  GPUInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !FindInMap [RegionAMI, !Ref 'AWS::Region', AMI]
+      KeyName: !Ref KeyPairName
+      IamInstanceProfile:
+        Fn::ImportValue: !Sub '${BaseStackName}-InstanceProfileArn'
+      SubnetId:
+        Fn::ImportValue: !Sub '${BaseStackName}-PublicSubnet1Id'
+      SecurityGroupIds:
+        - Fn::ImportValue: !Sub '${BaseStackName}-SecurityGroupId'
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 200
+            VolumeType: gp3
+            DeleteOnTermination: true
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash -xe
+          exec > >(tee /var/log/user-data.log) 2>&1
+          echo "=== Starting instance bootstrap ==="
+
+          # Update system packages
+          yum update -y
+
+          # ---- NICE DCV Installation ----
+          echo "=== Installing NICE DCV ==="
+          rpm --import https://d1uj6qtbmh3dt5.cloudfront.net/NICE-GPG-KEY
+          wget -q https://d1uj6qtbmh3dt5.cloudfront.net/nice-dcv-el7-x86_64.tgz
+          tar -xzf nice-dcv-el7-x86_64.tgz
+          cd nice-dcv-*-el7-x86_64
+          yum install -y nice-dcv-server nice-dcv-web-viewer nice-xdcv
+          cd /
+
+          # Enable and start DCV server
+          systemctl enable dcvserver
+          systemctl start dcvserver
+
+          # Create DCV session for ec2-user
+          dcv create-session --type=virtual --owner ec2-user workshop-session
+
+          # ---- Docker + NVIDIA Container Toolkit ----
+          echo "=== Installing Docker and NVIDIA Container Toolkit ==="
+          yum install -y docker
+          systemctl enable docker
+          systemctl start docker
+          usermod -aG docker ec2-user
+
+          # Install NVIDIA Container Toolkit
+          distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+          curl -s -L https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.repo \
+            | tee /etc/yum.repos.d/nvidia-container-toolkit.repo
+          yum install -y nvidia-container-toolkit
+          nvidia-ctk runtime configure --runtime=docker
+          systemctl restart docker
+
+          # ---- NGC CLI Installation ----
+          echo "=== Installing NGC CLI ==="
+          cd /tmp
+          wget -q https://api.ngc.nvidia.com/v2/resources/nvidia/ngc-apps/ngc_cli/versions/3.41.2/files/ngccli_linux.zip \
+            -O ngccli_linux.zip
+          unzip -o ngccli_linux.zip
+          chmod u+x ngc-cli/ngc
+          mv ngc-cli/ngc /usr/local/bin/
+          rm -rf ngc-cli ngccli_linux.zip
+
+          # Configure NGC API key for ec2-user
+          mkdir -p /home/ec2-user/.ngc
+          cat > /home/ec2-user/.ngc/config <<NGCEOF
+          [CURRENT]
+          apikey = ${NgcApiKey}
+          format_type = ascii
+          org = nvidia
+          NGCEOF
+          chown -R ec2-user:ec2-user /home/ec2-user/.ngc
+
+          # ---- Verify GPU ----
+          echo "=== Verifying NVIDIA GPU ==="
+          nvidia-smi
+
+          echo "=== Bootstrap complete ==="
+      Tags:
+        - Key: Name
+          Value: !Sub
+            - '${StackName}-gpu-instance'
+            - StackName: !Ref BaseStackName
+
+  # ---- Elastic IP ---------------------------------------------------------
+
+  ElasticIP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags:
+        - Key: Name
+          Value: !Sub
+            - '${StackName}-gpu-eip'
+            - StackName: !Ref BaseStackName
+
+  EIPAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      InstanceId: !Ref GPUInstance
+      AllocationId: !GetAtt ElasticIP.AllocationId
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+Outputs:
+  InstanceId:
+    Description: EC2 GPU Instance ID
+    Value: !Ref GPUInstance
+
+  PublicIp:
+    Description: Elastic IP address of the GPU instance
+    Value: !Ref ElasticIP
+
+  DcvUrl:
+    Description: NICE DCV web client URL
+    Value: !Sub 'https://${ElasticIP}:8443'
