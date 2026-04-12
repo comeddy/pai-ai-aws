@@ -1,0 +1,18 @@
+{
+  "title": "Physical AI on AWS Workshop",
+  "description": "NVIDIA + AWS 기반 자율주행 모바일 로봇 파이프라인 워크샵",
+  "language": "ko",
+  "gitbook": "3.2.3",
+  "structure": {
+    "readme": "README.md",
+    "summary": "SUMMARY.md"
+  },
+  "plugins": [
+    "hints",
+    "copy-code-button",
+    "-sharing"
+  ],
+  "pluginsConfig": {
+    "hints": {}
+  }
+}
